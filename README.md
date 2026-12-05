@@ -25,5 +25,4 @@ Prasyarat: JDK 21 atau lebih baru, Apache NetBeans, dan Maven.
 
 ## Dokumentasi
 
-- `docs/dokumen-kebutuhan-dan-desain.pdf`: dokumen kebutuhan dan desain.
 - `docs/diagram/`: file diagram `.drawio` dan hasil ekspor PNG (use case, activity, dan class diagram).
