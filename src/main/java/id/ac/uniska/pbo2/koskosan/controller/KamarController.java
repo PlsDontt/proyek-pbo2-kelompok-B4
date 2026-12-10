@@ -5,6 +5,7 @@
 
 package id.ac.uniska.pbo2.koskosan.controller;
 
+import id.ac.uniska.pbo2.koskosan.dao.DataAksesException;
 import id.ac.uniska.pbo2.koskosan.dao.KamarDao;
 import id.ac.uniska.pbo2.koskosan.model.Kamar;
 import id.ac.uniska.pbo2.koskosan.model.StatusKamar;
@@ -19,14 +20,24 @@ public class KamarController {
         this.dao = dao;
         this.view = view;
 
-        view.getTambahButton().addActionListener(e -> tambah());
-        view.getUbahButton().addActionListener(e -> ubah());
-        view.getHapusButton().addActionListener(e -> hapus());
+        view.getTambahButton().addActionListener(e -> jalankan(this::tambah));
+        view.getUbahButton().addActionListener(e -> jalankan(this::ubah));
+        view.getHapusButton().addActionListener(e -> jalankan(this::hapus));
 
-        view.getCariButton().addActionListener(e -> muatData());
-        view.getCariField().addActionListener(e -> muatData());
+        view.getCariButton().addActionListener(e -> jalankan(this::muatData));
+        view.getCariField().addActionListener(e -> jalankan(this::muatData));
 
-        muatData();
+        jalankan(this::muatData);
+    }
+
+    /** Menjalankan aksi dan mengubah kegagalan database menjadi pesan untuk pengguna. */
+    private void jalankan(Runnable aksi) {
+        try {
+            aksi.run();
+        } catch (DataAksesException e) {
+            String detail = e.getCause() == null ? "" : "\n\nDetail: " + e.getCause().getMessage();
+            view.tampilkanKesalahan(e.getMessage() + detail);
+        }
     }
 
     public void muatData() {
