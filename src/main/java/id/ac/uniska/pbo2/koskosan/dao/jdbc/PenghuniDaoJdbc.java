@@ -16,6 +16,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -120,6 +121,11 @@ public class PenghuniDaoJdbc implements PenghuniDao {
             ps.setInt(1, id);
             ps.executeUpdate();
 
+        } catch (SQLIntegrityConstraintViolationException e) {
+            // Ditolak foreign key: penghuni masih tercatat di tabel pembayaran
+            throw new DataAksesException(
+                    "Penghuni tidak dapat dihapus karena masih memiliki riwayat pembayaran.", e
+            );
         } catch (SQLException e) {
             throw new DataAksesException(
                     "Penghuni gagal dihapus.", e

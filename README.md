@@ -69,8 +69,7 @@ Aplikasi akan terbuka dan menampilkan halaman pengelolaan kos-kosan.
 - Pengelolaan data penghuni (tambah, tampil, ubah, dan hapus).
 - Pencarian data penghuni berdasarkan nama atau nomor HP.
 - Validasi nomor HP agar tidak terdaftar lebih dari satu kali.
-- Pengelolaan status kamar berdasarkan penempatan penghuni.
-- Pengelolaan pembayaran sewa kos.
+- Status kamar otomatis menjadi Kosong saat penghuninya dihapus.
 
 ## Dokumentasi
 
