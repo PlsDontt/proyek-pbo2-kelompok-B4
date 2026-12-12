@@ -10,6 +10,8 @@ import id.ac.uniska.pbo2.koskosan.dao.KamarDao;
 import id.ac.uniska.pbo2.koskosan.model.Kamar;
 import id.ac.uniska.pbo2.koskosan.model.StatusKamar;
 import id.ac.uniska.pbo2.koskosan.view.PanelKamar;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public class KamarController {
 
@@ -26,6 +28,15 @@ public class KamarController {
 
         view.getCariButton().addActionListener(e -> jalankan(this::muatData));
         view.getCariField().addActionListener(e -> jalankan(this::muatData));
+
+        // Muat ulang setiap kali tab Data Kamar dibuka, karena status kamar
+        // dapat berubah dari tab Data Penghuni (misalnya penghuni dihapus)
+        view.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                jalankan(KamarController.this::muatData);
+            }
+        });
 
         jalankan(this::muatData);
     }

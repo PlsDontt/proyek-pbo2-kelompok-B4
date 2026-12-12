@@ -22,6 +22,9 @@ public class AplikasiKos {
             PenghuniDao penghuniDao = new PenghuniDaoJdbc();
 
             JendelaUtama jendela = new JendelaUtama();
+            jendela.setTitle("Pengelolaan Kos-kosan (MySQL)");
+            jendela.setSize(900, 520);
+            jendela.setLocationRelativeTo(null);
 
             new KamarController(
                     kamarDao,
